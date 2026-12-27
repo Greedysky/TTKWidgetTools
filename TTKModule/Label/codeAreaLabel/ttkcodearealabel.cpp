@@ -15,7 +15,7 @@ TTKCodeAreaLabel::TTKCodeAreaLabel(QWidget *parent)
       m_converseScale(DEF_CONVERSESCALE),
       m_codeCount(DEF_CODECOUNT)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_codeRange << "0" << "1" << "2" << "3" << "4" << "5" << "6" << "7" << "8" << "9" <<
        "a" << "b" << "c" << "d" << "e" << "f" << "g" << "h" << "i" << "j" << "k" << "l" << "m" << "n" <<
@@ -32,7 +32,7 @@ void TTKCodeAreaLabel::renderPicture()
     QStringList number;
     for(int i = 0; i < m_codeCount; ++i)
     {
-        number << m_codeRange[TTK::random(m_codeRange.count())];
+        number << m_codeRange[TTK::Random::bounded(m_codeRange.count())];
     }
 
     m_code.clear();
@@ -84,7 +84,7 @@ void TTKCodeAreaLabel::paintEvent(QPaintEvent *event)
     for(const QPainterPath &path :  qAsConst(m_codePic))
     {
         drawConversion(&painter);
-        painter.fillPath(path, QBrush(m_codeColor[TTK::random(m_codeColor.count())]));
+        painter.fillPath(path, QBrush(m_codeColor[TTK::Random::bounded(m_codeColor.count())]));
         painter.translate(10, 0);
     }
     painter.restore();
@@ -109,19 +109,19 @@ void TTKCodeAreaLabel::drawNoisyPoint(QPainter *painter)
 
     for(int i = 0; i < m_noisyPointCount; ++i)
     {
-        painter->drawPoint(QPointF(TTK::random(size().width()), TTK::random(size().height())));
+        painter->drawPoint(QPointF(TTK::Random::bounded(size().width()), TTK::Random::bounded(size().height())));
     }
 }
 
 void TTKCodeAreaLabel::drawConversion(QPainter *painter)
 {
-    if(TTK::random(2))
+    if(TTK::Random::bounded(2))
     {
-        painter->rotate(TTK::random(m_converseRotate));
+        painter->rotate(TTK::Random::bounded(m_converseRotate));
     }
     else
     {
-        painter->rotate(-TTK::random(m_converseRotate));
+        painter->rotate(-TTK::Random::bounded(m_converseRotate));
     }
-    painter->scale((TTK::random(m_converseScale + (100 - m_converseScale))) / 100.0, (TTK::random(m_converseScale + (100 - m_converseScale))) / 100.0);
+    painter->scale((TTK::Random::bounded(m_converseScale + (100 - m_converseScale))) / 100.0, (TTK::Random::bounded(m_converseScale + (100 - m_converseScale))) / 100.0);
 }

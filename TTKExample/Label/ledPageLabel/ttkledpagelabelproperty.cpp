@@ -6,7 +6,7 @@
 TTKLedPageLabelProperty::TTKLedPageLabelProperty(QWidget *parent)
     : TTKWidgetProperty(parent)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_timer = new QTimer(this);
     connect(m_timer, SIGNAL(timeout()), SLOT(updateRender()));
@@ -84,5 +84,5 @@ void TTKLedPageLabelProperty::colorPropertyChanged(QtProperty *property, const Q
 void TTKLedPageLabelProperty::updateRender()
 {
     TTKLedPageLabel *widget = TTKObjectCast(TTKLedPageLabel*, m_item);
-    widget->setText(QString::number(TTK::random(100) + 1));
+    widget->setText(QString::number(TTK::Random::bounded(100) + 1));
 }

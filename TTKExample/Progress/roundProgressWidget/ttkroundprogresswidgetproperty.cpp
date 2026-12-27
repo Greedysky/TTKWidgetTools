@@ -6,7 +6,7 @@
 TTKRoundProgressWidgetProperty::TTKRoundProgressWidgetProperty(QWidget *parent)
     : TTKWidgetProperty(parent)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_item = new TTKRoundProgressWidget(this);
     //
@@ -148,5 +148,5 @@ void TTKRoundProgressWidgetProperty::colorPropertyChanged(QtProperty *property, 
 void TTKRoundProgressWidgetProperty::updateRender()
 {
     TTKRoundProgressWidget *widget = TTKObjectCast(TTKRoundProgressWidget*, m_item);
-    widget->setText(TTK::random(100) + 1);
+    widget->setText(TTK::Random::bounded(100) + 1);
 }

@@ -11,7 +11,7 @@ TTKPuzzleItemWidget::TTKPuzzleItemWidget(QWidget *parent)
       m_squareWidth(100),
       m_squareRadius(30)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 }
 
 void TTKPuzzleItemWidget::setSquareWidth(int squareWidth)
@@ -35,8 +35,8 @@ void TTKPuzzleItemWidget::setPixmap(const QString &pixmap)
 void TTKPuzzleItemWidget::updatePixmap()
 {
     const int offset = m_squareWidth + m_squareRadius;
-    m_offsetPoint.rx() = qBound(0, TTK::random(width()) + offset, width() - offset);
-    m_offsetPoint.ry() = qBound(0, TTK::random(height()) + offset, height() - offset);
+    m_offsetPoint.rx() = qBound(0, TTK::Random::bounded(width()) + offset, width() - offset);
+    m_offsetPoint.ry() = qBound(0, TTK::Random::bounded(height()) + offset, height() - offset);
     update();
 }
 

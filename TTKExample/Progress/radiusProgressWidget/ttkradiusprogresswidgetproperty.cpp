@@ -6,7 +6,7 @@
 TTKRadiusProgressWidgetProperty::TTKRadiusProgressWidgetProperty(QWidget *parent)
     : TTKWidgetProperty(parent)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_item = new TTKRadiusProgressWidget(this);
     //
@@ -55,5 +55,5 @@ void TTKRadiusProgressWidgetProperty::boolPropertyChanged(QtProperty *property, 
 void TTKRadiusProgressWidgetProperty::updateRender()
 {
     TTKRadiusProgressWidget *widget = TTKObjectCast(TTKRadiusProgressWidget*, m_item);
-    widget->setValue(TTK::random(100) + 1);
+    widget->setValue(TTK::Random::bounded(100) + 1);
 }

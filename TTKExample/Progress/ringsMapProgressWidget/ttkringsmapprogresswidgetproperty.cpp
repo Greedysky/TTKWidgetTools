@@ -6,7 +6,7 @@
 TTKRingsMapProgressWidgetProperty::TTKRingsMapProgressWidgetProperty(QWidget *parent)
     : TTKWidgetProperty(parent)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_item = new TTKRingsMapProgressWidget(this);
     //
@@ -55,5 +55,5 @@ void TTKRingsMapProgressWidgetProperty::boolPropertyChanged(QtProperty *property
 void TTKRingsMapProgressWidgetProperty::updateRender()
 {
     TTKRingsMapProgressWidget *widget = TTKObjectCast(TTKRingsMapProgressWidget*, m_item);
-    widget->setValue(TTK::random(100) + 1);
+    widget->setValue(TTK::Random::bounded(100) + 1);
 }
